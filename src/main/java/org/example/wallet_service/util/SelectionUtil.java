@@ -18,7 +18,7 @@ public final class SelectionUtil {
                 formattedValue = supplier.get();
                 isCorrectInput = true;
             } catch (NumberFormatException e) {
-                System.out.print("Некорректный тип данных\nВведите повторно: ");
+                System.out.print("\nНекорректный тип данных\nВведите повторно: ");
             }
         } while (!isCorrectInput);
 

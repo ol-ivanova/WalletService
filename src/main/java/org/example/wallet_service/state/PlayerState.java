@@ -58,7 +58,7 @@ public class PlayerState implements ConsoleState{
 
         System.out.println("1. Операции по счету\n2. Просмотр аудита\n3. Выход");
 
-        int menuSelection = SelectionUtil.getValue(() -> scanner.nextInt());
+        int menuSelection = SelectionUtil.getValue(() -> Integer.parseInt(scanner.nextLine()));
         switch (menuSelection) {
             case 1 -> nextState = new PlayerAccountState(playerAccount.getAccountNumber());
             case 2 -> nextState = new PlayerAuditState(playerId);

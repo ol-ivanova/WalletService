@@ -22,7 +22,7 @@ public class ConsoleService {
                     currentState = currentState.nextState();
                 }
             } catch (Exception e) {
-                System.err.println("Problem with input: " + e.getMessage());
+                System.err.println("Errors: " + e.getMessage());
                 System.exit(1);
             }
         }

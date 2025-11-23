@@ -53,6 +53,12 @@ public class PlayerAccountService {
                 .orElseThrow(() -> new PlayerAccountException("Аккаунт не найден"));
     }
 
+    /**
+     * Метод для процесса credit операций
+     * @param sum - сумма перевода
+     * @param accountNumberTo - номер счета получателя
+     * @param currentPlayerAccount - номер счета отправителя
+     */
     public void doCreditOperation(BigDecimal sum, long accountNumberTo, PlayerAccount currentPlayerAccount){
         PlayerAccount playerAccount = getAccountByNumber(accountNumberTo);
         if (sum.compareTo(currentPlayerAccount.getBalance()) >= 0) {
@@ -67,6 +73,12 @@ public class PlayerAccountService {
         playerAccountRepository.updateBalanceByAccountNumber(currentPlayerAccount.getBalance() , currentPlayerAccount.getAccountNumber());
     }
 
+    /**
+     * Метод для процесса debit операцйи
+     * @param sum - сумма перевода
+     * @param accountNumberFrom - номер счета отправителя
+     * @param currentPlayerAccount - номер счета получателя
+     */
     public void doDebitOperation(BigDecimal sum, long accountNumberFrom, PlayerAccount currentPlayerAccount){
         PlayerAccount playerAccount = getAccountByNumber(accountNumberFrom);
         if (sum.compareTo(playerAccount.getBalance()) >= 0) {

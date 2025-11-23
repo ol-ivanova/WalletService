@@ -50,7 +50,7 @@ public class PlayerAccountState implements ConsoleState{
         System.out.println("1. История операций\n2. Перевод\n3. Пополнение\n4. Вернуться назад");
         System.out.println("Введите нужный вариант:" );
 
-        int menuSelection = SelectionUtil.getValue(() -> scanner.nextInt());
+        int menuSelection = SelectionUtil.getValue(() -> Integer.parseInt(scanner.nextLine()));
 
         nextState = switch (menuSelection){
             case 1 -> new TransactionHistory(playerAccount.getAccountNumber());

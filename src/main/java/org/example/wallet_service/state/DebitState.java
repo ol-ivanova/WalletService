@@ -59,10 +59,10 @@ public class DebitState implements ConsoleState{
     @Override
     public void process() {
         System.out.println("Укажите номер, с которого будет пополнение");
-        Long accountNumberFrom = SelectionUtil.getValue(() -> scanner.nextLong());
+        Long accountNumberFrom = SelectionUtil.getValue(() -> Long.parseLong(scanner.nextLine()));
 
         System.out.println("Укажите сумму пополнения");
-        BigDecimal sum = SelectionUtil.getValue(() -> scanner.nextBigDecimal());
+        BigDecimal sum = SelectionUtil.getValue(() -> new BigDecimal(scanner.nextLine()));
 
         try {
             playerAccountService.doDebitOperation(sum, accountNumberFrom, playerAccount);
@@ -72,7 +72,7 @@ public class DebitState implements ConsoleState{
             nextState = new PlayerAccountState(this.playerAccount.getAccountNumber());
         } catch (TransferException e) {
             System.out.println(e.getMessage());
-            System.out.println("1. Попробовать снова\n 2. Вернуться назад\n Выберите необходимый вариант");
+            System.out.println("1. Попробовать снова\n2. Вернуться назад\n3. Выберите необходимый вариант");
 
             int menuSelection = SelectionUtil.getValue(() -> Integer.parseInt(scanner.nextLine()));
 

@@ -57,10 +57,10 @@ public class CreditState implements ConsoleState {
     @Override
     public void process() {
         System.out.println("Укажите номер получателя");
-        Long accountNumberTo = SelectionUtil.getValue(() -> scanner.nextLong());
+        Long accountNumberTo = SelectionUtil.getValue(() -> Long.parseLong(scanner.nextLine()));
 
         System.out.println("Укажите сумму перевода");
-        BigDecimal sum = SelectionUtil.getValue(() -> scanner.nextBigDecimal());
+        BigDecimal sum = SelectionUtil.getValue(() -> new BigDecimal(scanner.nextLine()));
 
         try {
             playerAccountService.doCreditOperation(sum, accountNumberTo, playerAccount);
@@ -70,7 +70,7 @@ public class CreditState implements ConsoleState {
             nextState = new PlayerAccountState(this.playerAccount.getAccountNumber());
         } catch (PlayerAccountException e) {
             System.out.println(e.getMessage());
-            System.out.println("1. Попробовать снова\n 2. Вернуться назад\n Выберите необходимый вариант");
+            System.out.println("1. Попробовать снова\n2. Вернуться назад\n3. Выберите необходимый вариант");
 
             int menuSelection = SelectionUtil.getValue(() -> Integer.parseInt(scanner.nextLine()));
 
